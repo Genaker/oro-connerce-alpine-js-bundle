@@ -1,0 +1,26 @@
+{% block _genaker_alpine_js_config_widget %}
+    {#
+        Hidden element read by alpine-init.js (global) and alpine-component.js (component).
+        For inline_head/inline_footer modes it ensures AMD modules exit early.
+    #}
+    <div id="genaker-alpine-config"
+         data-alpine-mode="{{ block.vars.alpine_js_mode|default('disabled') }}"
+         {% if block.vars.alpine_js_mode == 'component' %}
+         data-page-component-module="genakeralpinejs/js/app/components/alpine-component"
+         {% endif %}
+         style="display:none"
+         aria-hidden="true">
+    </div>
+{% endblock %}
+
+{% block _genaker_alpine_head_script_widget %}
+    <script src="{{ asset('bundles/genakeralpinejs/js/alpine.min.js') }}"
+            {% if block.vars.alpine_js_defer %} defer{% endif %}>
+    </script>
+{% endblock %}
+
+{% block _genaker_alpine_footer_script_widget %}
+    <script src="{{ asset('bundles/genakeralpinejs/js/alpine.min.js') }}"
+            {% if block.vars.alpine_js_defer %} defer{% endif %}>
+    </script>
+{% endblock %}

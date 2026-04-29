@@ -1,0 +1,28 @@
+layout:
+    actions:
+        - '@setBlockTheme':
+            themes: '@GenakerAlpineJs/layouts/default/page/alpine_init.html.twig'
+        - '@add':
+            id: genaker_alpine_js_config
+            parentId: page_content
+            blockType: block
+            options:
+                vars:
+                    alpine_js_mode: '=context["alpine_js_mode"]'
+        - '@add':
+            id: genaker_alpine_head_script
+            parentId: scripts_before
+            blockType: block
+            options:
+                visible: '=context["alpine_js_mode"] === "inline_head"'
+                vars:
+                    alpine_js_defer: '=context["alpine_js_defer"]'
+        - '@add':
+            id: genaker_alpine_footer_script
+            parentId: layout_js_build_scripts_after
+            blockType: block
+            options:
+                visible: '=context["alpine_js_mode"] === "inline_footer"'
+                vars:
+                    alpine_js_defer: '=context["alpine_js_defer"]'
+    conditions: 'context["alpine_js_mode"] !== "disabled" && context["alpine_js_mode"] !== ""'

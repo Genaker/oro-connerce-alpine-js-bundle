@@ -1,0 +1,7 @@
+services:
+    Genaker\Bundle\AlpineJsBundle\Layout\Extension\AlpineJsContextConfigurator:
+        arguments:
+            - '@oro_config.user'
+            - '@request_stack'
+        tags:
+            - { name: layout.context_configurator }

@@ -1,0 +1,44 @@
+system_configuration:
+    groups:
+        genaker_alpine_js_group:
+            title: genaker.alpine_js.system_configuration.groups.alpine_js.title
+            priority: -10
+
+    fields:
+        genaker_alpine_js.mode:
+            data_type: string
+            type: Symfony\Component\Form\Extension\Core\Type\ChoiceType
+            search_type: choice
+            options:
+                label: genaker.alpine_js.system_configuration.fields.mode.label
+                resettable: true
+                required: false
+                choices:
+                    genaker.alpine_js.system_configuration.fields.mode.choices.disabled: disabled
+                    genaker.alpine_js.system_configuration.fields.mode.choices.global: global
+                    genaker.alpine_js.system_configuration.fields.mode.choices.component: component
+                    genaker.alpine_js.system_configuration.fields.mode.choices.inline_head: inline_head
+                    genaker.alpine_js.system_configuration.fields.mode.choices.inline_footer: inline_footer
+            priority: 80
+
+        genaker_alpine_js.inline_defer:
+            data_type: boolean
+            type: Oro\Bundle\ConfigBundle\Form\Type\ConfigCheckbox
+            options:
+                label: genaker.alpine_js.system_configuration.fields.inline_defer.label
+                resettable: true
+                required: false
+            priority: 70
+
+    tree:
+        system_configuration:
+            platform:
+                children:
+                    general_setup:
+                        children:
+                            look_feel:
+                                children:
+                                    genaker_alpine_js_group:
+                                        children:
+                                            - genaker_alpine_js.mode
+                                            - genaker_alpine_js.inline_defer
